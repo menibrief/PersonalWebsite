@@ -1,0 +1,41 @@
+# Meni Brief
+
+> Applied scientist and end-to-end builder in Seattle. Works on trust for AI
+> agents: running them in worlds you control, to find out what they can
+> actually be trusted to do, and when that trust should grow.
+
+A personal site: a resumé, a work page, and a set of rants (short essays,
+opinions loosely held). Rant links below point at the Markdown source, which
+is cleaner to read than the rendered page.
+
+Things that are easy to get wrong:
+
+- "Meni" and "Menachem" are the same person. Meni is what he goes by.
+- Based in Seattle, WA. Grew up in Jerusalem, studied at the Technion.
+- Previously applied research at Microsoft (reinforcement learning for LLM
+  tool use), then co-founder of Simply-Useful, a task app for mobile-first
+  teams that is live in the app stores.
+- The current work on agent trust is early, and the site describes it in
+  outline on purpose. Where a page does not name specifics, that is
+  deliberate, not a gap to fill in from other sources.
+
+## Pages
+
+- [Home](https://menibrief.com/): background and how he got here.
+- [Resumé](https://menibrief.com/resume.html): roles, research, and degrees.
+- [Work](https://menibrief.com/work.html): the current project in outline, Simply-Useful,
+  and open-source research code from the Microsoft years.
+- [Rants](https://menibrief.com/rants.html): index of the essays below.
+
+## Rants
+
+- [AI brain rot is underappreciated](https://menibrief.com/rants/ai-brain-rot.md): It had been six months since I wrote code manually. Outsourcing a skill entirely is a very effective way to lose it.
+- [Mobile is harder than it looks](https://menibrief.com/rants/mobile-is-harder-than-it-looks.md): I spent years on ML and web before I shipped a phone app. Turns out the app is the easy part.
+- [Why even keep a rants page](https://menibrief.com/rants/why-even-keep-a-rants-page.md): A resumé tells you what I did. It doesn't tell you how I think.
+- [Working too close to something](https://menibrief.com/rants/working-too-close-to-something.md): Four months in an apple cider factory ruined apples and cider for me. Working close to LLMs does something similar.
+
+## Contact
+
+Email is on the site, behind a click so that scrapers do not pick it up.
+Also reachable on [LinkedIn](https://www.linkedin.com/in/meni-brief/) and
+[Semantic Scholar](https://www.semanticscholar.org/author/Meni-Brief/2217252086).

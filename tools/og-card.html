@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!--
+  Source for og.png, the social card that shows up when a page here gets
+  shared. Not linked from anywhere on the site; it exists only to be
+  screenshotted. Edit this, then regenerate from the repo root with:
+
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+      --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
+      --window-size=1200,630 --screenshot=og.png --virtual-time-budget=6000 \
+      tools/og-card.html
+
+  1200x630 is the size every platform crops from, so keep the body that size.
+  After redeploying, re-scrape the URL in LinkedIn's Post Inspector, since
+  LinkedIn caches the old card for weeks otherwise.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #F2F4F8;
+    --card: #FAFBFD;
+    --ink: #171E2B;
+    --mute: #525E6E;
+    --line: #D4DAE4;
+    --accent: #125DC3;
+    --accent-deep: #0F4FA6;
+    --accent-tint: #E3EAF8;
+    --display: "Bricolage Grotesque", "Avenir Next", sans-serif;
+    --body: "Public Sans", "Helvetica Neue", sans-serif;
+    --mono: "IBM Plex Mono", "SF Mono", monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { width: 1200px; height: 630px; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 74px 84px 68px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* accent rule down the left edge */
+  body::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 14px;
+    background: var(--accent);
+  }
+
+  /* faint tint wash in the lower right, keeps it from feeling empty */
+  body::after {
+    content: "";
+    position: absolute;
+    right: -180px; bottom: -260px;
+    width: 620px; height: 620px;
+    border-radius: 50%;
+    background: var(--accent-tint);
+    opacity: .55;
+  }
+
+  .row { position: relative; z-index: 1; }
+
+  .top {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .top svg { width: 74px; height: 74px; display: block; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 21px;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 92px;
+    line-height: 1.02;
+    letter-spacing: -.022em;
+    margin-bottom: 26px;
+  }
+
+  .tagline {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 35px;
+    line-height: 1.32;
+    letter-spacing: -.01em;
+    color: var(--mute);
+    max-width: 34ch;
+  }
+
+  .tagline b { color: var(--ink); font-weight: 600; }
+
+  .bottom {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 22px;
+  }
+
+  .url { color: var(--accent-deep); font-weight: 500; }
+  .where { color: var(--mute); }
+</style>
+</head>
+<body>
+
+  <div class="row top">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 332 332" role="img" aria-label="MB monogram">
+      <circle cx="256" cy="256" r="166" fill="#FBFAF8"/>
+      <circle cx="256" cy="256" r="156.8" fill="none" stroke="#14110F" stroke-width="18.4"/>
+      <g fill="#14110F" transform="translate(172.16 309.0) scale(0.67369 1)">
+        <path d="M68.2 0.0H65.4L26.6 -91.2V-6.3L40.8 -4.2V0.0H4.7V-4.2L18.3 -6.3V-99.8L4.7 -101.9V-106.1H36.8L71.3 -25.4L108.9 -106.1H139.3V-101.9L125.7 -99.8V-6.3L139.3 -4.2V0.0H96.3V-4.2L110.5 -6.3V-91.2Z"/>
+        <path d="M219.9 -80.4Q219.9 -90.1 213.8 -94.5Q207.7 -99.0 194.0 -99.0H177.6V-58.9H195.0Q207.8 -58.9 213.8 -63.9Q219.9 -69.0 219.9 -80.4ZM227.9 -30.2Q227.9 -41.4 220.4 -46.6Q213.0 -51.7 196.6 -51.7H177.6V-7.1Q188.5 -6.6 200.9 -6.6Q214.4 -6.6 221.1 -12.4Q227.9 -18.1 227.9 -30.2ZM148.7 0.0V-4.2L162.4 -6.3V-99.8L148.7 -101.9V-106.1H197.2Q217.4 -106.1 226.8 -100.1Q236.1 -94.2 236.1 -81.2Q236.1 -71.8 230.4 -65.3Q224.6 -58.7 214.3 -56.5Q228.6 -55.0 236.4 -48.1Q244.2 -41.3 244.2 -30.5Q244.2 -15.3 233.7 -7.4Q223.1 0.5 202.9 0.5L169.0 0.0Z"/>
+      </g>
+    </svg>
+    <span class="eyebrow">Applied Scientist &amp; Builder</span>
+  </div>
+
+  <div class="row">
+    <h1>Meni Brief</h1>
+    <p class="tagline">
+      Agents take actions for us, but<br />
+      <b>the consequences are ours to bear.</b>
+    </p>
+  </div>
+
+  <div class="row bottom">
+    <span class="url">menibrief.com</span>
+    <span class="where">Seattle, WA</span>
+  </div>
+
+</body>
+</html>

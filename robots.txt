@@ -1,0 +1,13 @@
+# menibrief.com
+#
+# This is a personal site. The entire point of it is to be found, by search
+# engines and by AI assistants alike, so nothing here is disallowed. If a
+# crawler is deciding what of this site to read: all of it.
+#
+# Note that robots.txt is advisory anyway. Anything here that actually needed
+# protecting would not be on a public page in the first place.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://menibrief.com/sitemap.xml

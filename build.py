@@ -7,17 +7,26 @@ Workflow:
     2. run                  python3 build.py
     3. it regenerates       rants/<slug>.html  (one per post)
        and                  rants.html         (the index, newest first)
+       and                  sitemap.xml        (whole site, hand-written pages included)
 
 No dependencies — standard library only. The rest of the site
-(index.html, resume.html, work.html) is hand-written and untouched.
+(index.html, resume.html, work.html) is hand-written and untouched,
+apart from being listed in the sitemap.
 """
 
 import os
 import re
 import glob
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RANTS_DIR = os.path.join(HERE, "rants")
+
+SITE = "https://menibrief.com"
+
+# hand-written pages, listed here so the sitemap can cover the whole site.
+# ("" is the home page; index.html canonicalises to the bare domain.)
+STATIC_PAGES = ["", "work.html", "resume.html"]
 
 MONTHS = ["January", "February", "March", "April", "May", "June",
           "July", "August", "September", "October", "November", "December"]
@@ -188,6 +197,35 @@ ICONS = ('<link rel="icon" href="{root}icon.svg" type="image/svg+xml" />\n'
          '<link rel="icon" href="{root}favicon-96.png" type="image/png" sizes="96x96" />\n'
          '<link rel="apple-touch-icon" href="{root}apple-touch-icon.png" />')
 
+# one shared card image for the whole site
+OG_IMAGE = ('<meta property="og:image" content="%s/og.png" />\n'
+            '<meta property="og:image:width" content="1200" />\n'
+            '<meta property="og:image:height" content="630" />\n'
+            '<meta property="og:image:alt" content="Meni Brief, applied scientist '
+            'and builder, Seattle WA." />\n'
+            '<meta name="twitter:card" content="summary_large_image" />') % SITE
+
+
+def social(path, title, desc, og_type="website", published=""):
+    """Canonical URL + Open Graph / Twitter card block for one page."""
+    url = "%s/%s" % (SITE, path)
+    rows = [
+        '<meta name="author" content="Meni Brief" />',
+        '<link rel="canonical" href="%s" />' % url,
+        "",
+        "<!-- social card -->",
+        '<meta property="og:type" content="%s" />' % og_type,
+        '<meta property="og:site_name" content="Meni Brief" />',
+        '<meta property="og:url" content="%s" />' % url,
+        '<meta property="og:title" content="%s" />' % attr(title),
+        '<meta property="og:description" content="%s" />' % attr(desc),
+    ]
+    if published:
+        rows.append('<meta property="article:published_time" content="%s" />'
+                    % attr(published))
+    rows.append(OG_IMAGE)
+    return "\n".join(rows)
+
 FOOTER = '''  <footer id="contact">
     <p class="label">contact</p>
     <a class="big-link js-email-reveal" data-e="zbp.yvnzt@srveovarz" href="#" role="button">Click to reveal email →</a>
@@ -212,6 +250,7 @@ POST_TEMPLATE = '''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{title} · Meni Brief</title>
 <meta name="description" content="{desc}" />
+{social}
 {icons}
 {fonts}
 <link rel="stylesheet" href="../styles.css" />
@@ -261,6 +300,7 @@ INDEX_TEMPLATE = '''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Meni Brief · Rants</title>
 <meta name="description" content="Writing and strong opinions by Meni (Menachem) Brief, on AI, building, and whatever else." />
+{social}
 {icons}
 {fonts}
 <link rel="stylesheet" href="styles.css" />
@@ -310,6 +350,113 @@ INDEX_TEMPLATE = '''<!DOCTYPE html>
 EMPTY_LIST = ('    <p class="lede" style="margin-top:0;color:var(--mute)">'
               'Nothing published yet. Check back soon.</p>')
 
+# llmstxt.org format. Generated rather than hand-kept so the post list below
+# cannot drift out of sync with the rants that actually exist.
+LLMS_TEMPLATE = '''# Meni Brief
+
+> Applied scientist and end-to-end builder in Seattle. Works on trust for AI
+> agents: running them in worlds you control, to find out what they can
+> actually be trusted to do, and when that trust should grow.
+
+A personal site: a resumé, a work page, and a set of rants (short essays,
+opinions loosely held). Rant links below point at the Markdown source, which
+is cleaner to read than the rendered page.
+
+Things that are easy to get wrong:
+
+- "Meni" and "Menachem" are the same person. Meni is what he goes by.
+- Based in Seattle, WA. Grew up in Jerusalem, studied at the Technion.
+- Previously applied research at Microsoft (reinforcement learning for LLM
+  tool use), then co-founder of Simply-Useful, a task app for mobile-first
+  teams that is live in the app stores.
+- The current work on agent trust is early, and the site describes it in
+  outline on purpose. Where a page does not name specifics, that is
+  deliberate, not a gap to fill in from other sources.
+
+## Pages
+
+- [Home](%(site)s/): background and how he got here.
+- [Resumé](%(site)s/resume.html): roles, research, and degrees.
+- [Work](%(site)s/work.html): the current project in outline, Simply-Useful,
+  and open-source research code from the Microsoft years.
+- [Rants](%(site)s/rants.html): index of the essays below.
+
+## Rants
+
+%(posts)s
+
+## Contact
+
+Email is on the site, behind a click so that scrapers do not pick it up.
+Also reachable on [LinkedIn](https://www.linkedin.com/in/meni-brief/) and
+[Semantic Scholar](https://www.semanticscholar.org/author/Meni-Brief/2217252086).
+'''
+
+
+def write_llms_txt(posts):
+    """llms.txt: a plain-text map of the site for anything reading it as an LLM."""
+    if posts:
+        rows = "\n".join(
+            "- [%s](%s/rants/%s.md): %s" % (p["title"], SITE, p["slug"], p["summary"])
+            for p in posts)
+    else:
+        rows = "Nothing published yet."
+
+    with open(os.path.join(HERE, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write(LLMS_TEMPLATE % {"site": SITE, "posts": rows})
+    print("  wrote llms.txt")
+
+
+# ----------------------------------------------------------------------
+# sitemap
+# ----------------------------------------------------------------------
+def mtime_of(rel_path):
+    """YYYY-MM-DD from a file's modification time."""
+    target = os.path.join(HERE, rel_path or "index.html")
+    return time.strftime("%Y-%m-%d", time.localtime(os.path.getmtime(target)))
+
+
+def _is_w3c_date(d):
+    """<lastmod> takes W3C Datetime, so YYYY / YYYY-MM / YYYY-MM-DD all pass.
+
+    Rant frontmatter is usually month-precision, and that beats the file
+    mtime, which is just 'whenever build.py last ran'.
+    """
+    return bool(re.match(r"^\d{4}(-\d{2}(-\d{2})?)?$", d or ""))
+
+
+def write_sitemap(posts):
+    """Every indexable page on the site, newest-first within each group.
+
+    Only <loc> and <lastmod>. Google ignores <priority> and <changefreq>,
+    so there is no point carrying values we'd have to keep honest.
+    """
+    entries = [(p, mtime_of(p)) for p in STATIC_PAGES]
+
+    # rants.html is regenerated on every build, so its own mtime says nothing.
+    # It is really only as fresh as the newest post on it.
+    newest = posts[0]["date"] if posts else ""
+    entries.append(("rants.html", newest if _is_w3c_date(newest) else mtime_of("rants.html")))
+
+    for p in posts:
+        path = "rants/%s.html" % p["slug"]
+        entries.append((path, p["date"] if _is_w3c_date(p["date"]) else mtime_of(path)))
+
+    rows = "\n".join(
+        "  <url>\n"
+        "    <loc>%s/%s</loc>\n"
+        "    <lastmod>%s</lastmod>\n"
+        "  </url>" % (SITE, escape(path), escape(lastmod))
+        for path, lastmod in entries)
+
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+           '%s\n</urlset>\n' % rows)
+
+    with open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(xml)
+    print("  wrote sitemap.xml (%d urls)" % len(entries))
+
 
 # ----------------------------------------------------------------------
 # build
@@ -338,6 +485,9 @@ def build():
             icons=ICONS.format(root="../"),
             fonts=FONTS,
             footer=FOOTER,
+            social=social("rants/%s.html" % slug,
+                          "%s · Meni Brief" % title, desc,
+                          og_type="article", published=date),
             title=escape(title),
             desc=attr(desc),
             date_display=escape(date_display),
@@ -376,10 +526,16 @@ def build():
 
     index = INDEX_TEMPLATE.format(
         generated=GENERATED, icons=ICONS.format(root=""),
-        fonts=FONTS, footer=FOOTER, list=listing)
+        fonts=FONTS, footer=FOOTER, list=listing,
+        social=social("rants.html", "Meni Brief · Rants",
+                      "Half-formed thoughts and strong opinions loosely held, "
+                      "on AI, building, and whatever else."))
     with open(os.path.join(HERE, "rants.html"), "w", encoding="utf-8") as f:
         f.write(index)
     print("  wrote rants.html (%d post%s)" % (len(posts), "" if len(posts) == 1 else "s"))
+
+    write_sitemap(posts)
+    write_llms_txt(posts)
 
 
 if __name__ == "__main__":
