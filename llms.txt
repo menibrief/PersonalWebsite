@@ -29,6 +29,7 @@ Things that are easy to get wrong:
 
 ## Rants
 
+- [Python is still my favorite language](https://menibrief.com/rants/python-is-still-my-favorite-language.md): I could write Python almost as naturally as English. Now I have fewer and fewer reasons to use it.
 - [AI brain rot is underappreciated](https://menibrief.com/rants/ai-brain-rot.md): It had been six months since I wrote code manually. Outsourcing a skill entirely is a very effective way to lose it.
 - [Mobile is harder than it looks](https://menibrief.com/rants/mobile-is-harder-than-it-looks.md): I spent years on ML and web before I shipped a phone app. Turns out the app is the easy part.
 - [Why even keep a rants page](https://menibrief.com/rants/why-even-keep-a-rants-page.md): A resumé tells you what I did. It doesn't tell you how I think.
