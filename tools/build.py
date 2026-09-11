@@ -1,16 +1,21 @@
-#!/usr/bin/env python3
 """
-build.py — turn rants/*.md into static HTML.
+tools/build.py: turn rants/*.md into static HTML.
 
 Workflow:
     1. write a new rant as  rants/<slug>.md  (see rants/README.md for the format)
-    2. run                  python3 build.py
+    2. run                  python3 tools/build.py   (from the repo root)
     3. it regenerates       rants/<slug>.html  (one per post)
        and                  rants.html         (the index, newest first)
        and                  sitemap.xml        (whole site, hand-written pages included)
+       and                  llms.txt           (plain-text site map for LLMs)
 
-No dependencies — standard library only. The rest of the site
-(index.html, resume.html, work.html) is hand-written and untouched,
+Layout:
+    /            hand-written pages (index, resume, work) plus generated rants.html
+    /assets/     stylesheet, script, icons, social card image
+    /rants/      one .md source per rant and its generated .html
+    /tools/      this script and the og-card source
+
+No dependencies, standard library only. The hand-written pages are untouched,
 apart from being listed in the sitemap.
 """
 
@@ -19,7 +24,7 @@ import re
 import glob
 import time
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # repo root, one level up from tools/
 RANTS_DIR = os.path.join(HERE, "rants")
 
 SITE = "https://menibrief.com"
@@ -193,12 +198,12 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com" />\n'
          '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />')
 
 # favicon links; {root} is "" for rants.html, "../" for rants/<slug>.html
-ICONS = ('<link rel="icon" href="{root}icon.svg" type="image/svg+xml" />\n'
-         '<link rel="icon" href="{root}favicon-96.png" type="image/png" sizes="96x96" />\n'
-         '<link rel="apple-touch-icon" href="{root}apple-touch-icon.png" />')
+ICONS = ('<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml" />\n'
+         '<link rel="icon" href="{root}assets/favicon-96.png" type="image/png" sizes="96x96" />\n'
+         '<link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png" />')
 
 # one shared card image for the whole site
-OG_IMAGE = ('<meta property="og:image" content="%s/og.png" />\n'
+OG_IMAGE = ('<meta property="og:image" content="%s/assets/og.png" />\n'
             '<meta property="og:image:width" content="1200" />\n'
             '<meta property="og:image:height" content="630" />\n'
             '<meta property="og:image:alt" content="Meni Brief, applied scientist '
@@ -253,7 +258,7 @@ POST_TEMPLATE = '''<!DOCTYPE html>
 {social}
 {icons}
 {fonts}
-<link rel="stylesheet" href="../styles.css" />
+<link rel="stylesheet" href="../assets/styles.css" />
 </head>
 <body>
 
@@ -282,7 +287,7 @@ POST_TEMPLATE = '''<!DOCTYPE html>
 
 </div>
 
-<script src="../script.js"></script>
+<script src="../assets/script.js"></script>
 
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "16ad8749a1194f5cbd1724b791a42a8e"}}'></script>
@@ -303,7 +308,7 @@ INDEX_TEMPLATE = '''<!DOCTYPE html>
 {social}
 {icons}
 {fonts}
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
 
@@ -337,7 +342,7 @@ INDEX_TEMPLATE = '''<!DOCTYPE html>
 
 </div>
 
-<script src="script.js"></script>
+<script src="assets/script.js"></script>
 
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "16ad8749a1194f5cbd1724b791a42a8e"}}'></script>

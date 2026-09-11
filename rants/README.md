@@ -1,7 +1,7 @@
 # Rants
 
 Each rant is one Markdown file in this folder: `rants/<slug>.md`.
-The `<slug>` becomes the URL — `rants/why-i-keep-a-rants-page.md`
+The `<slug>` becomes the URL: `rants/why-i-keep-a-rants-page.md`
 publishes to `menibrief.com/rants/why-i-keep-a-rants-page.html`.
 
 ## To publish a new rant
@@ -10,7 +10,7 @@ publishes to `menibrief.com/rants/why-i-keep-a-rants-page.html`.
 2. From the project root, run:
 
    ```
-   python3 build.py
+   python3 tools/build.py
    ```
 
 3. That regenerates `rants/my-new-rant.html` and rebuilds `rants.html`
@@ -43,6 +43,6 @@ Body text in Markdown. Blank lines separate paragraphs.
 ```
 
 Notes:
-- The filename (not the `title`) sets the URL — keep slugs short and lowercase.
+- The filename (not the `title`) sets the URL, so keep slugs short and lowercase.
 - `README.md` and any file missing a `title` are ignored by the build.
-- `rants/*.html` files are generated — edit the `.md`, never the `.html`.
+- `rants/*.html` files are generated, so edit the `.md`, never the `.html`.

@@ -14,19 +14,19 @@
 <meta property="og:url" content="https://menibrief.com/resume.html" />
 <meta property="og:title" content="Meni Brief · resumé" />
 <meta property="og:description" content="Applied scientist (AI/LLM) and end-to-end builder. RL for LLM tool use at Microsoft, founding engineer at Simply-Useful, now building agent trust and simulation. Seattle, WA." />
-<meta property="og:image" content="https://menibrief.com/og.png" />
+<meta property="og:image" content="https://menibrief.com/assets/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Meni Brief, applied scientist and builder, Seattle WA." />
 <meta name="twitter:card" content="summary_large_image" />
 
-<link rel="icon" href="icon.svg" type="image/svg+xml" />
-<link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96" />
-<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+<link rel="icon" href="assets/favicon-96.png" type="image/png" sizes="96x96" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="assets/styles.css" />
 <style>
   /* ---------- experience trace (resumé only) ---------- */
   .trace {
@@ -279,7 +279,7 @@
     .contact-print a { color: var(--ink); text-decoration: none; }
     .contact-print .dot { color: var(--accent); padding: 0 4px; }
 
-    /* sections — tighten, keep each block whole across page breaks */
+    /* sections: tighten, keep each block whole across page breaks */
     section { padding: 12px 0; break-inside: avoid; }
     .label { margin-bottom: 12px; font-size: 9pt; }
 
@@ -303,7 +303,7 @@
 
     .edu p { max-width: none; }
 
-    /* footer — only the "also" note remains (contact moved to the header) */
+    /* footer: only the "also" note remains (contact moved to the header) */
     footer { padding: 12px 0 0; break-inside: avoid; }
     footer .also { font-size: 9.5pt; margin-top: 0; max-width: none; }
 
@@ -526,114 +526,7 @@
 
 </div>
 
-<script>
-  // Anti-scraper email: the real address is NEVER in the page source, and is
-  // NOT assembled on load either — only a genuine human click decodes it.
-  // It's stored ROT13'd + reversed in data-e; a bot that just loads the page
-  // (even a headless browser reading the DOM) sees nothing usable.
-  (function () {
-    function reveal(enc) {
-      return enc.split("").reverse().join("").replace(/[a-z]/gi, function (c) {
-        var base = c <= "Z" ? 65 : 97;
-        return String.fromCharCode((c.charCodeAt(0) - base + 13) % 26 + base);
-      });
-    }
-
-    // Hero CTA: address is assembled at click time, then the mail client opens.
-    document.querySelectorAll(".js-email-open").forEach(function (el) {
-      el.addEventListener("click", function (e) {
-        e.preventDefault();
-        window.location.href = "mailto:" + reveal(el.getAttribute("data-e"));
-      });
-    });
-
-    // Footer / print-contact: first click swaps the placeholder for the real link.
-    document.querySelectorAll(".js-email-reveal").forEach(function (el) {
-      el.addEventListener("click", function revealOnce(e) {
-        e.preventDefault();
-        var addr = reveal(el.getAttribute("data-e"));
-        el.textContent = addr;
-        el.setAttribute("href", "mailto:" + addr);
-        el.dataset.revealed = "1"; // sticky: don't re-hide after printing
-        el.removeEventListener("click", revealOnce);
-      });
-    });
-
-    // Printing is a human action, so it's fine to decode the address for the
-    // printed page. We reveal on beforeprint (covers Cmd+P and the button),
-    // then restore the on-screen placeholder afterward so screens stay clean.
-    function revealForPrint() {
-      document.querySelectorAll(".js-email-reveal").forEach(function (el) {
-        if (el.dataset.revealed) return; // already shown by a click
-        if (el.dataset.printText === undefined) el.dataset.printText = el.textContent;
-        var addr = reveal(el.getAttribute("data-e"));
-        el.textContent = addr;
-        el.setAttribute("href", "mailto:" + addr);
-      });
-      document.querySelectorAll(".js-email-open").forEach(function (el) {
-        if (el.dataset.openHref === undefined) el.dataset.openHref = el.getAttribute("href");
-        el.setAttribute("href", "mailto:" + reveal(el.getAttribute("data-e")));
-      });
-    }
-    function restoreAfterPrint() {
-      document.querySelectorAll(".js-email-reveal").forEach(function (el) {
-        if (el.dataset.revealed || el.dataset.printText === undefined) return;
-        el.textContent = el.dataset.printText;
-        el.setAttribute("href", "#");
-        delete el.dataset.printText;
-      });
-      document.querySelectorAll(".js-email-open").forEach(function (el) {
-        if (el.dataset.openHref === undefined) return;
-        el.setAttribute("href", el.dataset.openHref);
-        delete el.dataset.openHref;
-      });
-    }
-    window.addEventListener("beforeprint", revealForPrint);
-    window.addEventListener("afterprint", restoreAfterPrint);
-
-    // "Print / Save as PDF" button — reveal explicitly (don't rely on the
-    // browser firing beforeprint), print, then restore the on-screen state.
-    document.querySelectorAll(".js-print").forEach(function (el) {
-      el.addEventListener("click", function (e) {
-        e.preventDefault();
-        revealForPrint();
-        window.print();
-        restoreAfterPrint();
-      });
-    });
-  })();
-</script>
-
-<script>
-  // Easter egg: click the "hello world!" wordmark to cycle it through the
-  // canonical first program in a handful of languages. (This page carries its
-  // own copy since it doesn't load the shared script.js.)
-  (function () {
-    var wm = document.querySelector(".wordmark");
-    if (!wm) return;
-    var greetings = [
-      "hello world!",
-      'print("hello world") 💙💙💙',
-      'std::cout << "hello world"; 💙💙',
-      'printf("hello world\\n"); 💙',
-      'console.log("hello world") 💙',
-      'println!("hello world"); 🤔',
-      'fmt.Println("hello world") 😒',
-      'puts "hello world" 😒',
-      '<?php echo "hello world"; ?> 🤮'
-    ];
-    var gi = 0;
-    wm.addEventListener("click", function () {
-      gi = (gi + 1) % greetings.length;
-      wm.textContent = greetings[gi];
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      wm.classList.remove("swap");
-      void wm.offsetWidth;
-      wm.classList.add("swap");
-    });
-  })();
-</script>
-
+<script src="assets/script.js"></script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "16ad8749a1194f5cbd1724b791a42a8e"}'></script>
 <!-- End Cloudflare Web Analytics -->
