@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Meni Brief · resumé</title>
-<meta name="description" content="resumé of Meni (Menachem) Brief, applied scientist (AI/LLM) and end-to-end builder. RL for LLM tool use at Microsoft; founding engineer at Simply-Useful; now building agent trust and simulation. Seattle, WA." />
+<meta name="description" content="Meni (Menachem) Brief, Founder and CTO of Enderis in Seattle. Building executable product specs that define and verify how AI agents should behave. Previously applied research at Microsoft and co-founder of Simply-Useful." />
 <meta name="author" content="Meni Brief" />
 <link rel="canonical" href="https://menibrief.com/resume.html" />
 
@@ -13,11 +13,11 @@
 <meta property="og:site_name" content="Meni Brief" />
 <meta property="og:url" content="https://menibrief.com/resume.html" />
 <meta property="og:title" content="Meni Brief · resumé" />
-<meta property="og:description" content="Applied scientist (AI/LLM) and end-to-end builder. RL for LLM tool use at Microsoft, founding engineer at Simply-Useful, now building agent trust and simulation. Seattle, WA." />
+<meta property="og:description" content="Meni (Menachem) Brief, Founder and CTO of Enderis in Seattle. Building executable product specs that define and verify how AI agents should behave. Previously applied research at Microsoft and co-founder of Simply-Useful." />
 <meta property="og:image" content="https://menibrief.com/assets/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Meni Brief, applied scientist and builder, Seattle WA." />
+<meta property="og:image:alt" content="Meni Brief, Founder and CTO of Enderis, Seattle WA." />
 <meta name="twitter:card" content="summary_large_image" />
 
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
@@ -68,13 +68,6 @@
     .step.now::before { animation: none !important; }
   }
 
-  .call {
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--accent-deep);
-    margin-bottom: 8px;
-  }
-
   .role-row {
     display: flex;
     justify-content: space-between;
@@ -96,7 +89,7 @@
   }
 
   .dates {
-    font-family: var(--mono);
+    font-family: var(--body);
     font-size: 12.5px;
     color: var(--mute);
     white-space: nowrap;
@@ -127,7 +120,7 @@
   }
 
   .paper .meta {
-    font-family: var(--mono);
+    font-family: var(--body);
     font-size: 12.5px;
     color: var(--mute);
     margin-top: 8px;
@@ -140,7 +133,7 @@
     display: flex;
     gap: 18px;
     flex-wrap: wrap;
-    font-family: var(--mono);
+    font-family: var(--body);
     font-size: 13px;
   }
 
@@ -151,7 +144,7 @@
   .more-research .item { display: flex; gap: 12px; max-width: 66ch; }
 
   .more-research .tag {
-    font-family: var(--mono);
+    font-family: var(--body);
     font-size: 12px;
     color: var(--accent-deep);
     white-space: nowrap;
@@ -169,7 +162,7 @@
   }
 
   .skill-row dt {
-    font-family: var(--mono);
+    font-family: var(--body);
     font-size: 12.5px;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -189,7 +182,7 @@
   }
 
   .edu .meta {
-    font-family: var(--mono);
+    font-family: var(--body);
     font-size: 12.5px;
     color: var(--mute);
     margin-top: 6px;
@@ -270,7 +263,7 @@
     /* print-only contact line under the header */
     .contact-print {
       display: block;
-      font-family: var(--mono);
+      font-family: var(--body);
       font-size: 9.5pt;
       color: var(--mute);
       margin-top: 8px;
@@ -285,7 +278,6 @@
 
     .trace { margin-left: 3px; }
     .step { padding: 0 0 14px 24px; break-inside: avoid; }
-    .call { font-size: 9.5pt; }
     .role-row h3 { font-size: 12pt; }
     .dates { font-size: 9pt; }
     .step p { margin-top: 4px; max-width: none; font-size: 10pt; }
@@ -319,20 +311,20 @@
     <button type="button" class="wordmark">hello world!</button>
     <nav aria-label="Site">
       <a href="index.html">home</a>
-      <a href="resume.html" aria-current="page">resumé</a>
-      <a href="rants.html">rants</a>
       <a href="work.html">work</a>
+      <a href="rants.html">rants</a>
+      <a href="resume.html" aria-current="page">resumé</a>
     </nav>
   </header>
 
   <section class="hero" style="border-top: none;">
-    <p class="eyebrow">Meni (Menachem) Brief · Applied Scientist &amp; Builder · Seattle, WA</p>
+    <p class="eyebrow">Meni (Menachem) Brief · Founder and CTO of Enderis · Seattle, WA</p>
     <p class="lede">
-      Applied scientist and end-to-end builder. 3+ years at Microsoft training and
-      evaluating LLMs, most recently RL for model behavior in complex tool use.
-      Co-founded Simply-Useful and shipped a production mobile app as founding
-      engineer and technical lead. Current work: proving an agent can be trusted
-      before it touches anything real.
+      Founder and CTO of <a href="https://enderis.ai">Enderis</a>, building
+      executable product specs for AI agents. We help builders and business
+      owners define correct behavior and verify it in simulated systems.
+      Previously co-founded Simply-Useful and worked on applied AI research at
+      Microsoft, including reinforcement learning for LLM tool use.
     </p>
     <div class="cta">
       <a class="primary js-email-open" data-e="zbp.yvnzt@srveovarz" href="#contact">Email me</a>
@@ -354,24 +346,20 @@
     <ol class="trace">
 
       <li class="step now">
-        <p class="call">run(agent, controlled_world)</p>
         <div class="role-row">
-          <h3>Agent Trust &amp; Simulation <span class="org">· not public yet</span></h3>
+          <h3>Founder and CTO <span class="org">· <a href="https://enderis.ai">Enderis</a></span></h3>
           <span class="dates">2026 – present</span>
         </div>
         <p>
-          Most teams deploying agents have never defined what the agent is actually
-          allowed and able to do. It stays implicit until something breaks, and
-          observability only reports it after it happened to a real customer. I'm
-          building the step before: run the agent in a high-fidelity world you
-          control, capture and replay every run deterministically, and judge it by
-          the side effects it causes rather than what it says it did. Started as a
-          proof of concept, now building a production-grade system for real-world use.
+          Building a platform where agent builders and business owners turn
+          policies, exceptions, and judgment calls into executable product specs.
+          Teams run real agents in simulated systems, inspect behavior, and agree
+          on what should happen. The specs and evidence stay with the business
+          as agents and implementations change.
         </p>
       </li>
 
       <li class="step">
-        <p class="call">ship(mobile_app → app_stores)</p>
         <div class="role-row">
           <h3>Co-Founder &amp; Technical Lead <span class="org">· Simply-Useful</span></h3>
           <span class="dates">Oct 2025 – June 2026</span>
@@ -388,7 +376,6 @@
       </li>
 
       <li class="step">
-        <p class="call">rl.improve(tool_use, mcp)</p>
         <div class="role-row">
           <h3>Senior Applied Scientist <span class="org">· Microsoft, Industry AI</span></h3>
           <span class="dates">Jan 2024 – Oct 2025 · Redmond, WA</span>
@@ -404,7 +391,6 @@
       </li>
 
       <li class="step">
-        <p class="call">research(llm.applications)</p>
         <div class="role-row">
           <h3>Data &amp; Applied Scientist <span class="org">· Microsoft</span></h3>
           <span class="dates">Jul 2022 – Jan 2024 · Herzliya, IL</span>
@@ -417,7 +403,6 @@
       </li>
 
       <li class="step">
-        <p class="call">segment(ultrasound) → fda_cleared</p>
         <div class="role-row">
           <h3>Data Science Intern <span class="org">· GE Healthcare</span></h3>
           <span class="dates">Apr 2021 – Jul 2022</span>
@@ -451,16 +436,16 @@
 
     <div class="more-research">
       <div class="item">
-        <span class="tag">[patent]</span>
+        <span class="tag">Patent</span>
         <span>One pending patent from applied LLM work at Microsoft.</span>
       </div>
       <div class="item">
-        <span class="tag">[thesis]</span>
+        <span class="tag">Thesis</span>
         <span>“Diffusion Models: Theory and Mechanisms” (MSc thesis, advised by
         Prof. Tamir Hazan, Technion).</span>
       </div>
       <div class="item">
-        <span class="tag">[more]</span>
+        <span class="tag">More</span>
         <span>Additional applied-LLM publications in healthcare and financial
         services.</span>
       </div>

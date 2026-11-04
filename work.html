@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Meni Brief · Work</title>
-<meta name="description" content="Selected work by Meni (Menachem) Brief: the agent-trust project he's building now, Simply-Useful in the app stores, and open-source research code from Microsoft." />
+<meta name="description" content="Selected work by Meni (Menachem) Brief: Enderis, where he is Founder and CTO, Simply-Useful in the app stores, and open-source research code from Microsoft." />
 <meta name="author" content="Meni Brief" />
 <link rel="canonical" href="https://menibrief.com/work.html" />
 
@@ -13,11 +13,11 @@
 <meta property="og:site_name" content="Meni Brief" />
 <meta property="og:url" content="https://menibrief.com/work.html" />
 <meta property="og:title" content="Meni Brief · Work" />
-<meta property="og:description" content="The agent-trust project I'm building now, Simply-Useful in the app stores, and open-source research code from my Microsoft years." />
+<meta property="og:description" content="Enderis, Simply-Useful in the app stores, and open-source research code from my Microsoft years." />
 <meta property="og:image" content="https://menibrief.com/assets/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Meni Brief, applied scientist and builder, Seattle WA." />
+<meta property="og:image:alt" content="Meni Brief, Founder and CTO of Enderis, Seattle WA." />
 <meta name="twitter:card" content="summary_large_image" />
 
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
@@ -51,7 +51,7 @@
   }
 
   .project .k {
-    font-family: var(--mono);
+    font-family: var(--body);
     font-size: 12px;
     letter-spacing: 0.04em;
     color: var(--accent-deep);
@@ -72,7 +72,7 @@
     display: flex;
     gap: 18px;
     flex-wrap: wrap;
-    font-family: var(--mono);
+    font-family: var(--body);
     font-size: 13px;
   }
 
@@ -84,7 +84,7 @@
 
   .feature .stack {
     margin-top: 14px;
-    font-family: var(--mono);
+    font-family: var(--body);
     font-size: 12.5px;
     color: var(--mute);
     max-width: none;
@@ -99,7 +99,7 @@
   }
 
   .feature .btn {
-    font-family: var(--mono);
+    font-family: var(--body);
     font-size: 13.5px;
     text-decoration: none;
     padding: 10px 16px;
@@ -114,7 +114,7 @@
   .feature .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
 
   .feature .site {
-    font-family: var(--mono);
+    font-family: var(--body);
     font-size: 13px;
     color: var(--mute);
     text-decoration: none;
@@ -130,9 +130,9 @@
     <button type="button" class="wordmark">hello world!</button>
     <nav aria-label="Site">
       <a href="index.html">home</a>
-      <a href="resume.html">resumé</a>
-      <a href="rants.html">rants</a>
       <a href="work.html" aria-current="page">work</a>
+      <a href="rants.html">rants</a>
+      <a href="resume.html">resumé</a>
     </nav>
   </header>
 
@@ -140,9 +140,9 @@
     <p class="eyebrow">Selected work</p>
     <h1>Things (hopefully) worth <span class="arrow">showing</span>.</h1>
     <p class="lede">
-      I'm too cynical to say that I'm proud of anything, but here are some things
-      that I have spent significant time on. The current one isn't public yet, so
-      it appears in outline only; everything else links to the real thing.
+      I'm Founder and CTO of <a href="https://enderis.ai">Enderis</a>. Before that, I co-founded
+      Simply-Useful and worked on applied AI research at Microsoft.
+      Here's some of that work.
     </p>
   </section>
 
@@ -150,21 +150,20 @@
     <p class="label">building now</p>
 
     <article class="project feature">
-      <p class="k">current project · not public yet</p>
-      <h3>Trust infrastructure for AI agents</h3>
+      <p class="k">Founder and CTO · Enderis</p>
+      <h3>Enderis</h3>
       <p>
-        Agents take actions. You take responsibility. Observability platforms tell
-        you what happened, after it happened to a real customer. I'm working one
-        step earlier: run the agent in a world you control, high-fidelity
-        simulations of the platforms it operates, and judge it by the side effects
-        it actually causes rather than what it reports. The adversarial states that
-        define a trust boundary almost never show up in live traffic; in a
-        controlled world you can manufacture them on demand.
+        An agent can refuse a refund, make an exception, or escalate it. Knowing
+        which is right depends on the business. Enderis helps the people building
+        an agent and the people responsible for its work agree on that behavior.
+        Run the real agent in simulated systems, inspect its decisions and what
+        it changed, then define what should happen. Those expectations become
+        executable product specs that teams can rerun whenever the agent,
+        workflow, or policy changes.
       </p>
-      <p class="stack">controlled simulation worlds · deterministic capture &amp; replay · side-effect-level evals · trust envelopes made explicit</p>
+      <p class="stack">simulate the system · inspect behavior · specify expectations · verify changes</p>
       <div class="btns">
-        <a class="btn primary js-email-open" data-e="zbp.yvnzt@srveovarz" href="#contact">Email me about it</a>
-        <span class="site">No public link yet. More when it's ready.</span>
+        <a class="btn primary" href="https://enderis.ai">Visit enderis.ai</a>
       </div>
     </article>
   </section>

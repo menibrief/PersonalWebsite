@@ -46,3 +46,6 @@ Notes:
 - The filename (not the `title`) sets the URL, so keep slugs short and lowercase.
 - `README.md` and any file missing a `title` are ignored by the build.
 - `rants/*.html` files are generated, so edit the `.md`, never the `.html`.
+- For LaTeX equations, add `math: true` to the frontmatter. Use `\(x\)`
+  for inline math, or put `$$` on separate lines around a display equation.
+  These posts load KaTeX; wide equations scroll horizontally on small screens.

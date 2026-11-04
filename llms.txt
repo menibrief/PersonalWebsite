@@ -1,11 +1,10 @@
 # Meni Brief
 
-> Applied scientist and end-to-end builder in Seattle. Works on trust for AI
-> agents: running them in worlds you control, to find out what they can
-> actually be trusted to do, and when that trust should grow.
+> Founder and CTO of Enderis in Seattle. Building executable product specs
+> that help agent builders and business owners define and verify correct behavior.
 
-A personal site: a resumé, a work page, and a set of rants (short essays,
-opinions loosely held). Rant links below point at the Markdown source, which
+A personal site: current work, rants (short essays, opinions loosely held),
+and a resumé. Rant links below point at the Markdown source, which
 is cleaner to read than the rendered page.
 
 Things that are easy to get wrong:
@@ -15,20 +14,22 @@ Things that are easy to get wrong:
 - Previously applied research at Microsoft (reinforcement learning for LLM
   tool use), then co-founder of Simply-Useful, a task app for mobile-first
   teams that is live in the app stores.
-- The current work on agent trust is early, and the site describes it in
-  outline on purpose. Where a page does not name specifics, that is
-  deliberate, not a gap to fill in from other sources.
+- Founder and CTO of [Enderis](https://enderis.ai). Enderis helps builders and
+  business owners turn expectations into executable product specs: run real
+  agents in simulated systems, inspect behavior, define what should happen,
+  and verify it again when the agent or policy changes.
 
 ## Pages
 
 - [Home](https://menibrief.com/): background and how he got here.
 - [Resumé](https://menibrief.com/resume.html): roles, research, and degrees.
-- [Work](https://menibrief.com/work.html): the current project in outline, Simply-Useful,
+- [Work](https://menibrief.com/work.html): Enderis, Simply-Useful,
   and open-source research code from the Microsoft years.
 - [Rants](https://menibrief.com/rants.html): index of the essays below.
 
 ## Rants
 
+- [Anything That Can Be Verified](https://menibrief.com/rants/anything-that-can-be-verified.md): Do I know what the correct answer should look like? If I don't, can I at least verify whether an answer is correct?
 - [Python is still my favorite language](https://menibrief.com/rants/python-is-still-my-favorite-language.md): I could write Python almost as naturally as English. Now I have fewer and fewer reasons to use it.
 - [AI brain rot is underappreciated](https://menibrief.com/rants/ai-brain-rot.md): It had been six months since I wrote code manually. Outsourcing a skill entirely is a very effective way to lose it.
 - [Mobile is harder than it looks](https://menibrief.com/rants/mobile-is-harder-than-it-looks.md): I spent years on ML and web before I shipped a phone app. Turns out the app is the easy part.

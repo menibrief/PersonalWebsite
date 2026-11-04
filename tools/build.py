@@ -70,12 +70,19 @@ def fmt_date(d):
 # ----------------------------------------------------------------------
 def inline(text):
     codes = []
+    maths = []
 
     def stash(m):
         codes.append(escape(m.group(1)))
         return "\x00%d\x00" % (len(codes) - 1)
 
     text = re.sub(r"`([^`]+)`", stash, text)       # protect inline code
+
+    def stash_math(m):
+        maths.append(escape(m.group(0)))
+        return "\x01%d\x01" % (len(maths) - 1)
+
+    text = re.sub(r"\\\(.+?\\\)", stash_math, text)  # protect LaTeX from Markdown
     text = escape(text)                             # escape everything else
     text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)",     # [text](url)
                   lambda m: '<a href="%s">%s</a>' % (m.group(2), m.group(1)), text)
@@ -84,6 +91,8 @@ def inline(text):
     text = re.sub(r"(?<!\w)_([^_\n]+)_(?!\w)", r"<em>\1</em>", text)
     text = re.sub(r"\x00(\d+)\x00",                 # restore inline code
                   lambda m: "<code>%s</code>" % codes[int(m.group(1))], text)
+    text = re.sub(r"\x01(\d+)\x01",
+                  lambda m: maths[int(m.group(1))], text)
     return text
 
 
@@ -103,6 +112,19 @@ def md_to_html(md):
     while i < n:
         line = lines[i]
         s = line.strip()
+
+        if s == "$$":                              # display math
+            flush()
+            equation, i = [], i + 1
+            while i < n and lines[i].strip() != "$$":
+                equation.append(lines[i])
+                i += 1
+            if i == n:
+                raise ValueError("Unclosed display math block")
+            i += 1
+            out.append('<div class="math-display">\\[' +
+                       escape("\n".join(equation)) + '\\]</div>')
+            continue
 
         if s.startswith("```"):                     # fenced code block
             flush()
@@ -197,6 +219,11 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com" />\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n'
          '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />')
 
+MATH_ASSETS = '''<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous" />
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.querySelector('.post-body'));"></script>
+'''
+
 # favicon links; {root} is "" for rants.html, "../" for rants/<slug>.html
 ICONS = ('<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml" />\n'
          '<link rel="icon" href="{root}assets/favicon-96.png" type="image/png" sizes="96x96" />\n'
@@ -206,8 +233,8 @@ ICONS = ('<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml" />\
 OG_IMAGE = ('<meta property="og:image" content="%s/assets/og.png" />\n'
             '<meta property="og:image:width" content="1200" />\n'
             '<meta property="og:image:height" content="630" />\n'
-            '<meta property="og:image:alt" content="Meni Brief, applied scientist '
-            'and builder, Seattle WA." />\n'
+            '<meta property="og:image:alt" content="Meni Brief, Founder and CTO of Enderis, '
+            'Seattle WA." />\n'
             '<meta name="twitter:card" content="summary_large_image" />') % SITE
 
 
@@ -259,7 +286,7 @@ POST_TEMPLATE = '''<!DOCTYPE html>
 {icons}
 {fonts}
 <link rel="stylesheet" href="../assets/styles.css" />
-</head>
+{math_assets}</head>
 <body>
 
 <div class="wrap">
@@ -268,9 +295,9 @@ POST_TEMPLATE = '''<!DOCTYPE html>
     <button type="button" class="wordmark">hello world!</button>
     <nav aria-label="Site">
       <a href="../index.html">home</a>
-      <a href="../resume.html">resumé</a>
-      <a href="../rants.html" aria-current="page">rants</a>
       <a href="../work.html">work</a>
+      <a href="../rants.html" aria-current="page">rants</a>
+      <a href="../resume.html">resumé</a>
     </nav>
   </header>
 
@@ -318,9 +345,9 @@ INDEX_TEMPLATE = '''<!DOCTYPE html>
     <button type="button" class="wordmark">hello world!</button>
     <nav aria-label="Site">
       <a href="index.html">home</a>
-      <a href="resume.html">resumé</a>
-      <a href="rants.html" aria-current="page">rants</a>
       <a href="work.html">work</a>
+      <a href="rants.html" aria-current="page">rants</a>
+      <a href="resume.html">resumé</a>
     </nav>
   </header>
 
@@ -359,12 +386,11 @@ EMPTY_LIST = ('    <p class="lede" style="margin-top:0;color:var(--mute)">'
 # cannot drift out of sync with the rants that actually exist.
 LLMS_TEMPLATE = '''# Meni Brief
 
-> Applied scientist and end-to-end builder in Seattle. Works on trust for AI
-> agents: running them in worlds you control, to find out what they can
-> actually be trusted to do, and when that trust should grow.
+> Founder and CTO of Enderis in Seattle. Building executable product specs
+> that help agent builders and business owners define and verify correct behavior.
 
-A personal site: a resumé, a work page, and a set of rants (short essays,
-opinions loosely held). Rant links below point at the Markdown source, which
+A personal site: current work, rants (short essays, opinions loosely held),
+and a resumé. Rant links below point at the Markdown source, which
 is cleaner to read than the rendered page.
 
 Things that are easy to get wrong:
@@ -374,15 +400,16 @@ Things that are easy to get wrong:
 - Previously applied research at Microsoft (reinforcement learning for LLM
   tool use), then co-founder of Simply-Useful, a task app for mobile-first
   teams that is live in the app stores.
-- The current work on agent trust is early, and the site describes it in
-  outline on purpose. Where a page does not name specifics, that is
-  deliberate, not a gap to fill in from other sources.
+- Founder and CTO of [Enderis](https://enderis.ai). Enderis helps builders and
+  business owners turn expectations into executable product specs: run real
+  agents in simulated systems, inspect behavior, define what should happen,
+  and verify it again when the agent or policy changes.
 
 ## Pages
 
 - [Home](%(site)s/): background and how he got here.
 - [Resumé](%(site)s/resume.html): roles, research, and degrees.
-- [Work](%(site)s/work.html): the current project in outline, Simply-Useful,
+- [Work](%(site)s/work.html): Enderis, Simply-Useful,
   and open-source research code from the Microsoft years.
 - [Rants](%(site)s/rants.html): index of the essays below.
 
@@ -489,6 +516,7 @@ def build():
             generated=GENERATED,
             icons=ICONS.format(root="../"),
             fonts=FONTS,
+            math_assets=MATH_ASSETS if meta.get("math") == "true" else "",
             footer=FOOTER,
             social=social("rants/%s.html" % slug,
                           "%s · Meni Brief" % title, desc,
