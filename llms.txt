@@ -38,6 +38,5 @@ Things that are easy to get wrong:
 
 ## Contact
 
-Email is on the site, behind a click so that scrapers do not pick it up.
-Also reachable on [LinkedIn](https://www.linkedin.com/in/meni-brief/) and
+Reachable on [LinkedIn](https://www.linkedin.com/in/meni-brief/) and
 [Semantic Scholar](https://www.semanticscholar.org/author/Meni-Brief/2217252086).

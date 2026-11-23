@@ -260,7 +260,7 @@ def social(path, title, desc, og_type="website", published=""):
 
 FOOTER = '''  <footer id="contact">
     <p class="label">contact</p>
-    <a class="big-link js-email-reveal" data-e="zbp.yvnzt@srveovarz" href="#" role="button">Click to reveal email →</a>
+    <a class="big-link" href="https://www.linkedin.com/in/meni-brief/" target="_blank" rel="noopener">Find me on LinkedIn →</a>
     <p class="also">
       Disagree with something here? Tell me, I like being argued with.
     </p>
@@ -331,7 +331,7 @@ INDEX_TEMPLATE = '''<!DOCTYPE html>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Meni Brief · Rants</title>
-<meta name="description" content="Writing and strong opinions by Meni (Menachem) Brief, on AI, building, and whatever else." />
+<meta name="description" content="Writing and strong opinions by Meni Brief, on AI, building, and whatever else." />
 {social}
 {icons}
 {fonts}
@@ -353,7 +353,7 @@ INDEX_TEMPLATE = '''<!DOCTYPE html>
 
   <section class="hero slim" style="border-top: none;">
     <p class="eyebrow">Rants</p>
-    <h1>Thinking out <span class="arrow">loud</span>.</h1>
+    <h1>Thinking out loud.</h1>
     <p class="lede">
       Half-formed thoughts and strong opinions loosely held. Not polished, occasionally wrong, always mine.
       Cannot make any promises about whether they are worth your time.
@@ -419,8 +419,7 @@ Things that are easy to get wrong:
 
 ## Contact
 
-Email is on the site, behind a click so that scrapers do not pick it up.
-Also reachable on [LinkedIn](https://www.linkedin.com/in/meni-brief/) and
+Reachable on [LinkedIn](https://www.linkedin.com/in/meni-brief/) and
 [Semantic Scholar](https://www.semanticscholar.org/author/Meni-Brief/2217252086).
 '''
 
