@@ -29,6 +29,7 @@ Things that are easy to get wrong:
 
 ## Rants
 
+- [When intelligence is a commodity](https://menibrief.com/rants/when-intelligence-is-a-commodity.md): The internet made knowledge free. You still had to bring your own processing power. Not for much longer.
 - [Anything That Can Be Verified](https://menibrief.com/rants/anything-that-can-be-verified.md): Do I know what the correct answer should look like? If I don't, can I at least verify whether an answer is correct?
 - [Python is still my favorite language](https://menibrief.com/rants/python-is-still-my-favorite-language.md): I could write Python almost as naturally as English. Now I have fewer and fewer reasons to use it.
 - [AI brain rot is underappreciated](https://menibrief.com/rants/ai-brain-rot.md): It had been six months since I wrote code manually. Outsourcing a skill entirely is a very effective way to lose it.
